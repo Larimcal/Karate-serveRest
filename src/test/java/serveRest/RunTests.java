@@ -12,7 +12,7 @@ public class RunTests {
 
     @Test
     void runTests() {
-        Runner.Builder testBuilder = Runner.path("classpath:serveRest/features");
+        Runner.Builder testBuilder = Runner.path("file:src/test/java/serveRest/features");
 
         testBuilder.tags("@run").tags("~@ignore");
 

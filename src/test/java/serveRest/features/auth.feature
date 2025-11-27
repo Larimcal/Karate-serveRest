@@ -8,17 +8,17 @@ Feature: Autenticação de Usuário
     * def headers = read('file:src/test/java/serveRest/domain/headers.yaml')
     * def config = read('file:src/test/java/serveRest/domain/config.yaml')
     * def url_auth = config.url_auth
-    * def Manipulation = Java.type('serveRest.support.Manipulation')
-    * def email = Manipulation.getEmail()
-    * def password = Manipulation.getPassword()
+    * def cadastro = call read('file:src/test/java/serveRest/features/post-usuarios.feature@serverRest-1') { }
+    * def emailCadastrado = cadastro.result.email
+    * def passwordCadastrado = cadastro.result.password
 
   @run
   Scenario Outline: Gerar token de acesso válido
     * def body =
     """
     {
-      "email": "#(email)",
-      "password": "#(password)"
+      "email": "#(emailCadastrado)",
+      "password": "#(passwordCadastrado)"
     }
     """
     Given url url_auth
@@ -29,6 +29,8 @@ Feature: Autenticação de Usuário
     When method POST
     Then status <status>
     And match response contains { "authorization": "#notnull" }
+    * def token = response.authorization
+    * print 'TOKEN =>', token
 
     Examples:
       | status |

@@ -1,1 +1,2 @@
 "headers_auth": { "Content-Type": "application/json" , "DataEncoding": "UTF-8", "Accept": "*/*", "Accept-Encoding": "gzip, deflate, br", "Connection": "keep-alive"}
+"headers_usuario": { "Content-Type": "application/json" , "DataEncoding": "UTF-8", "Accept": "*/*", "Accept-Encoding": "gzip, deflate, br", "Connection": "keep-alive"}
